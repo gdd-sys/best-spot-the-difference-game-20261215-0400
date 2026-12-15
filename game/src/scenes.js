@@ -101,7 +101,7 @@ function paintGarden(c, twin) {
   tri(c, 258, 500, 328, 500, 306, 356, "#d8c3a5"); tri(c, 258, 500, 306, 356, 280, 356, "#e4d2b2");
   ell(c, 110, 430, 105, 52, "#2e7d5b"); ell(c, 480, 438, 105, 50, "#2e7d5b"); ell(c, 110, 414, 80, 38, "#37936b"); ell(c, 480, 422, 80, 36, "#37936b");
   const roses = [[70, 398], [112, 382], [150, 404], [92, 430], [140, 360]];
-  roses.forEach(([x, y], i) => { circ(c, x, y, 13, i === 1 && twin ? "#7b6fd6" : "#e6395c"); circ(c, x, y, 6, i === 1 && twin ? "#b8b0ee" : "#f28ba8"); });
+  roses.forEach(([x, y]) => { circ(c, x, y, 13, "#e6395c"); circ(c, x, y, 6, "#f28ba8"); });
   // the named rose sits at the config point
   circ(c, 141, 360, 15, twin ? "#7b6fd6" : "#e6395c"); circ(c, 141, 360, 7, twin ? "#b8b0ee" : "#f28ba8");
   for (let i = 0; i < 16; i++) { const x = 30 + (i * 71) % 530, y = 452 + (i * 29) % 38; circ(c, x, y, 6, ["#ffd166", "#f2a7bb", "#b8b0ee"][i % 3]); line(c, x, y + 6, x, y + 18, "#2e7d5b", 3); }
@@ -131,7 +131,7 @@ function paintMarket(c, twin) {
   lantern(117, 110, twin ? "#2a9d8f" : "#e63946"); lantern(210, 92, "#ffd166"); lantern(470, 96, "#f28ba8"); lantern(300, 120, "#f4a261");
   // stalls and awning; stripe missing in twin
   rect(c, 30, 300, 210, 130, "#6d4c41"); rect(c, 330, 300, 226, 130, "#5d4037");
-  for (let i = 0; i < 7; i++) { if (twin && i === 3) { rect(c, 196 + i * 28, 150, 28, 58, "#f4f1de"); continue; } rect(c, 196 + i * 28, 150, 28, 58, i % 2 ? "#f4f1de" : "#e63946"); }
+  for (let i = 0; i < 7; i++) { if (twin && i === 2) { rect(c, 196 + i * 28, 150, 28, 58, "#f4f1de"); continue; } rect(c, 196 + i * 28, 150, 28, 58, i % 2 ? "#f4f1de" : "#e63946"); }
   c.beginPath(); c.moveTo(186, 208); for (let i = 0; i <= 7; i++) c.arc(210 + i * 28, 208, 14, Math.PI, 0, true); c.fillStyle = "#e63946"; c.fill();
   tri(c, 20, 300, 135, 238, 250, 300, "#2a9d8f"); tri(c, 320, 300, 443, 238, 566, 300, "#7b6fd6");
   // fish sign; flips in twin
